@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generalized Structured Business Validations Framework</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --code-bg: #f6f8fa;
+            --border-color: #eaecef;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            background-color: var(--bg-color);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            margin-top: 24px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            line-height: 1.25;
+            color: var(--primary-color);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.3em;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.3em;
+        }
+
+        h3 { font-size: 1.4em; }
+        h4 { font-size: 1.1em; }
+
+        p { margin-bottom: 16px; }
+
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        code {
+            padding: 0.2em 0.4em;
+            margin: 0;
+            font-size: 85%;
+            background-color: var(--code-bg);
+            border-radius: 6px;
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+        }
+
+        pre {
+            padding: 16px;
+            overflow: auto;
+            font-size: 85%;
+            line-height: 1.45;
+            background-color: var(--code-bg);
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+
+        blockquote {
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 0.25em solid #dfe2e5;
+            margin: 0 0 16px 0;
+        }
+
+        table {
+            border-spacing: 0;
+            border-collapse: collapse;
+            display: block;
+            width: 100%;
+            overflow: auto;
+            margin-bottom: 16px;
+        }
+
+        table th, table td {
+            padding: 6px 13px;
+            border: 1px solid #dfe2e5;
+        }
+
+        table tr {
+            background-color: #fff;
+            border-top: 1px solid #c6cbd1;
+        }
+
+        table tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+
+        table th {
+            font-weight: 600;
+        }
+
+        ul, ol {
+            padding-left: 2em;
+            margin-bottom: 16px;
+        }
+
+        hr {
+            height: 0.25em;
+            padding: 0;
+            margin: 24px 0;
+            background-color: #e1e4e8;
+            border: 0;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .toc ul {
+            list-style-type: none;
+            padding-left: 1rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .back-to-top:hover {
+            opacity: 1;
+            text-decoration: none;
+        }
+        
+        @media print {
+            .back-to-top { display: none; }
+            .container { 
+                box-shadow: none; 
+                max-width: 100%;
+                padding: 0;
+            }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="generalized-structured-business-validations-framework">Generalized Structured Business Validations Framework</h1>
+<h2 id="overview">Overview</h2>
+<p>This document provides a generalized framework for documenting structured business validations that can be applied across all use cases. It supports nested conditional validations, scenario-based checks, loop-based validations, and sequential dependencies while maintaining consistency and clarity.</p>
+<hr />
+<h2 id="document-structure">Document Structure</h2>
+<h3 id="1-document-metadata">1. Document Metadata</h3>
+<ul>
+<li><strong>Document Type:</strong> [Type Name]</li>
+<li><strong>State Machine:</strong> [State Machine Name]</li>
+<li><strong>State:</strong> [State Name]</li>
+<li><strong>SubState:</strong> [SubState Name] (if applicable)</li>
+<li><strong>Operation:</strong> [CREATE/EDIT/UPDATE/VIEW/SUBMIT/APPROVE/REJECT/UPLOAD/DOWNLOAD/CANCEL/COMMENT]</li>
+<li><strong>Validation Context:</strong> [Pre-Trigger/Post-Trigger/Dynamic Form Entry/On-Submit]</li>
+</ul>
+<hr />
+<h2 id="validation-types-reference">Validation Types Reference</h2>
+<h3 id="standard-validation-types">Standard Validation Types</h3>
+<ol>
+<li><strong>Required Field Validation</strong> - Field must not be empty/null</li>
+<li><strong>Pattern Match Validation</strong> - Field must match regex pattern</li>
+<li><strong>Formula Validation</strong> - Custom expression evaluation</li>
+<li><strong>Document Reference Check</strong> - Cross-document property validation</li>
+<li><strong>Document Exist Validation</strong> - Referenced document existence check</li>
+<li><strong>Dynamic Form Entry - Hide Condition</strong> - Hide field/section based on condition</li>
+<li><strong>Dynamic Form Entry - Read Only Condition</strong> - Make field read-only based on condition</li>
+<li><strong>Dynamic Form Entry - Required Condition</strong> - Make field required based on condition</li>
+<li><strong>User Access Validation</strong> - Role/permission-based validation</li>
+<li><strong>Dropdown/Selection Validation</strong> - Value must be in allowed list</li>
+<li><strong>SubSchema Level Edit</strong> - Array item level validations</li>
+<li><strong>System Action</strong> - Post-validation system actions (email, auto-create, etc.)</li>
+</ol>
+<hr />
+<h2 id="validation-documentation-formats">Validation Documentation Formats</h2>
+<h3 id="format-1-table-format-for-simple-validations">Format 1: Table Format (For Simple Validations)</h3>
+<table>
+<thead>
+<tr>
+<th>Validation ID</th>
+<th>Validation Type</th>
+<th>Field/Property</th>
+<th>Condition/Formula</th>
+<th>Error Message</th>
+<th>Related Documents</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BV-XXX</td>
+<td>[Type]</td>
+<td>[Field Path]</td>
+<td>[Condition]</td>
+<td>[Error Message]</td>
+<td>[Related Doc]</td>
+<td>[Additional Notes]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When to Use:</strong>
+- Simple conditional validations
+- Single field validations
+- Clear IF-THEN relationships
+- Non-nested conditions</p>
+<hr />
+<h3 id="format-2-scenario-based-format-for-complex-nested-validations">Format 2: Scenario-Based Format (For Complex Nested Validations)</h3>
+<h4 id="scenario-scenario-name">SCENARIO: [Scenario Name]</h4>
+<pre><code>WHEN: [Primary Condition Set]
+  - Condition 1: [Field/Property] [Operator] [Value]
+  - Condition 2: [Field/Property] [Operator] [Value]
+  - Condition 3: [Nested Condition] (if applicable)
+
+THEN:
+  - Validation Rule 1: [Validation Type] - [Field/Property] - [Error Message]
+  - Validation Rule 2: [Validation Type] - [Field/Property] - [Error Message]
+  - Validation Rule 3: [Nested Validation] (if applicable)
+
+ELSE IF: [Alternative Condition Set]
+  - Validation Rule 4: [Validation Type] - [Field/Property] - [Error Message]
+
+DEPENDENCIES:
+  - [Dependency 1]: Must be validated before this scenario
+  - [Dependency 2]: Result affects this validation
+
+ERROR ACCUMULATION:
+  - Errors are collected and returned together
+  - Multiple errors can be generated per scenario
+</code></pre>
+<p><strong>When to Use:</strong>
+- Multiple nested conditions (3+ levels)
+- Complex business logic
+- Sequential dependencies
+- Loop-based validations
+- Role-based conditional logic
+- Microstate transition validations</p>
+<hr />
+<h3 id="format-3-loop-based-validation-format">Format 3: Loop-Based Validation Format</h3>
+<h4 id="loop-validation-array-name">LOOP VALIDATION: [Array Name]</h4>
+<pre><code>FOR EACH [ArrayName][index]:
+  SCENARIO: [Scenario Name]
+    WHEN: [Condition for this item]
+      - Item[].Field1 [Operator] [Value]
+      - Item[].Field2 [Operator] [Value]
+
+    THEN:
+      - Validation Rule 1: [Validation Type] - [ArrayName][index].Field - [Error Message]
+      - Validation Rule 2: [Validation Type] - [ArrayName][index].Field - [Error Message]
+
+    ERROR KEY FORMAT: [ArrayName][index].FieldName
+
+ACCUMULATION LOGIC:
+  - Collect all item-level errors
+  - Return as indexed error object
+  - Continue validation for remaining items even if one fails
+</code></pre>
+<p><strong>When to Use:</strong>
+- Array/List item validations
+- OrderedItems, SalesInvoiceItems, ContainerDetails, etc.
+- Per-item conditional validations
+- Item-level master data checks</p>
+<hr />
+<h3 id="format-4-sequential-dependency-format">Format 4: Sequential Dependency Format</h3>
+<h4 id="sequential-validation-validation-group-name">SEQUENTIAL VALIDATION: [Validation Group Name]</h4>
+<pre><code>STEP 1: [First Validation]
+  - Validation Type: [Type]
+  - Field: [Field Path]
+  - Condition: [Condition]
+  - Error: [Error Message]
+  - IF FAILS: STOP (don't proceed to STEP 2)
+
+STEP 2: [Second Validation] (depends on STEP 1)
+  - Validation Type: [Type]
+  - Field: [Field Path]
+  - Condition: [Condition]
+  - Error: [Error Message]
+  - PREREQUISITE: STEP 1 must pass
+
+STEP 3: [Third Validation] (depends on STEP 2)
+  - Validation Type: [Type]
+  - Field: [Field Path]
+  - Condition: [Condition]
+  - Error: [Error Message]
+  - PREREQUISITE: STEP 2 must pass
+</code></pre>
+<p><strong>When to Use:</strong>
+- Master data validations with dependencies
+- Multi-step validation processes
+- Validations that require previous validation results
+- Database query dependencies</p>
+<hr />
+<h2 id="common-validation-patterns">Common Validation Patterns</h2>
+<h3 id="pattern-1-mode-based-conditional-validations">Pattern 1: Mode-Based Conditional Validations</h3>
+<h4 id="scenario-mode-based-field-requirements">SCENARIO: Mode-Based Field Requirements</h4>
+<pre><code>WHEN: FieldA = &quot;Value1&quot;
+THEN:
+  - FieldB is REQUIRED
+  - FieldC is REQUIRED
+  - FieldD must be in [List1]
+
+WHEN: FieldA = &quot;Value2&quot;
+THEN:
+  - FieldE is REQUIRED
+  - FieldF is REQUIRED
+  - FieldD must be in [List2]
+
+ERROR MESSAGES:
+  - Value1 scenario: &quot;[FieldB] is mandatory when [FieldA] is Value1&quot;
+  - Value2 scenario: &quot;[FieldE] is mandatory when [FieldA] is Value2&quot;
+</code></pre>
+<p><strong>Examples:</strong>
+- ModeOfShipment (Air/Sea) → Different required fields
+- ShipmentCategory (Home Consumption/Bonded) → Different validations
+- InvoiceType (Bosch/NonBosch) → Different rules</p>
+<hr />
+<h3 id="pattern-2-microstate-transition-validations">Pattern 2: Microstate Transition Validations</h3>
+<h4 id="scenario-microstate-transition-validation">SCENARIO: Microstate Transition Validation</h4>
+<pre><code>IF: SystemProperties.P_MicroStates.[StateName] = &quot;TargetMicrostate&quot;
+THEN:
+
+  CONDITION 1: Previous Microstate Check
+    IF: existingMicroState !== &quot;AllowedPreviousState1&quot;
+    AND: existingMicroState !== &quot;AllowedPreviousState2&quot;
+    THEN:
+      - Error: &quot;To move to '{TargetMicrostate}', previous microstate must be '{AllowedPreviousState1}' or '{AllowedPreviousState2}'. Current: '{existingMicrostate}'&quot;
+
+  CONDITION 2: Required Data Check
+    IF: requiredFields.length &gt; 0
+    THEN:
+      - FOR EACH field in requiredFields:
+        - IF: field does not exist OR is empty:
+          - Error: &quot;{field} is required when microstate is '{TargetMicrostate}'&quot;
+
+  CONDITION 3: Attachment Check
+    IF: requiredAttachments.length &gt; 0
+    THEN:
+      - FOR EACH attachment in requiredAttachments:
+        - IF: Attachments[attachment] does not exist OR is not valid array:
+          - Error: &quot;{attachment} attachment is required when microstate is '{TargetMicrostate}'&quot;
+</code></pre>
+<p><strong>Examples:</strong>
+- Checklist: Prepared → DocUploaded → Reviewed
+- BoE: BEFiled → UnderAssessment → DutyPaid
+- BadCost: Enquiry → Acceptence → Allocation</p>
+<hr />
+<h3 id="pattern-3-role-based-field-restrictions">Pattern 3: Role-Based Field Restrictions</h3>
+<h4 id="scenario-role-based-field-edit-restrictions">SCENARIO: Role-Based Field Edit Restrictions</h4>
+<pre><code>STEP 1: Determine User Role
+  - Check existingJsonLd.LocalProperties.Roles OR rootDoc.LocalProperties.Roles
+  - Check database for user roles based on smID and userID
+  - Determine currentRole: &quot;buyer&quot; | &quot;CHA&quot; | &quot;others&quot; | &quot;admin&quot;
+
+STEP 2: Define Role-Based Restrictions
+  IF: currentRole === &quot;buyer&quot;:
+    - Read-only fields in OrderedItems: [FieldList1]
+    - Read-only fields in SalesInvoiceItems: [FieldList2]
+    - Read-only in allOtherKeys: [FieldList3]
+
+  IF: currentRole === &quot;CHA&quot;:
+    - Read-only fields in OrderedItems: [FieldList4]
+    - Read-only fields in SalesInvoiceItems: [FieldList5]
+    - Read-only in allOtherKeys: [FieldList6]
+
+STEP 3: Validate Array Items (Nested Loop)
+  FOR EACH OrderedItems[index]:
+    - Get existing item by identifier (I_Identifier, SI_Number, etc.)
+    - FOR EACH read-only field:
+      - IF: current value != existing value:
+        - Error: &quot;You don't have permission to edit this field, existing value: {existingValue}&quot;
+        - ACTION: Revert field to existing value
+</code></pre>
+<p><strong>Examples:</strong>
+- Buyer role can edit quantity/price but not HSN/description
+- CHA role can edit HSN/description but not quantity/price
+- Admin role can edit all fields</p>
+<hr />
+<h3 id="pattern-4-master-data-validation-with-nested-checks">Pattern 4: Master Data Validation with Nested Checks</h3>
+<h4 id="scenario-master-data-validation-with-dependent-fields">SCENARIO: Master Data Validation with Dependent Fields</h4>
+<pre><code>IF: FieldA exists
+THEN:
+  STEP 1: Validate Master Code
+    - Query: MasterData WHERE MasterCode = FieldA
+    - IF: not found:
+      - Error: &quot;{FieldA} Not Matching with Masters, Please Enter Correct Value&quot;
+      - STOP (don't proceed to STEP 2)
+
+  STEP 2: Validate Dependent Field (only if STEP 1 passes)
+    - IF: MasterData record found:
+      - IF: MasterData.DependentField exists:
+        - IF: FieldB != MasterData.DependentField:
+          - Error: &quot;{FieldB} Not Matching with Masters, Please Enter Correct Value&quot;
+</code></pre>
+<p><strong>Examples:</strong>
+- DelayCode → DelayReason must match master
+- DamageCode → DamageReason must match master
+- Entity-Division-Plant → All three must match together</p>
+<hr />
+<h3 id="pattern-5-conditional-attachment-requirements">Pattern 5: Conditional Attachment Requirements</h3>
+<h4 id="scenario-conditional-attachment-validation">SCENARIO: Conditional Attachment Validation</h4>
+<pre><code>FOR EACH OrderedItems[index]:
+  IF: OrderedItems[index].FieldA exists (not empty)
+  THEN:
+    - Add 'AttachmentType' to requiredAttachments array
+
+IF: subState === &quot;StateName&quot;
+AND: requiredAttachments.length &gt; 0
+THEN:
+  - FOR EACH attachment in requiredAttachments:
+    - IF: Attachments[attachment] does not exist OR is not valid array:
+      - Error: &quot;{attachment} attachment is required&quot;
+</code></pre>
+<p><strong>Examples:</strong>
+- FTA Notification Number exists → FTA attachment required
+- Material License Number exists → License attachment required
+- Query Dropdown = "Yes" → Remarks required</p>
+<hr />
+<h3 id="pattern-6-date-sequence-validations">Pattern 6: Date Sequence Validations</h3>
+<h4 id="scenario-date-logical-sequence-validation">SCENARIO: Date Logical Sequence Validation</h4>
+<pre><code>IF: DateField1 exists
+AND: DateField2 exists
+THEN:
+  - IF: normalizeDate(DateField1) &gt; normalizeDate(DateField2):
+    - Error: &quot;{DateField2} Should be greater than or equal to {DateField1}&quot;
+
+IF: DateField1 exists
+AND: DateField2 exists
+AND: DateField3 exists
+THEN:
+  - IF: normalizeDate(DateField1) &gt; normalizeDate(DateField2):
+    - Error: &quot;{DateField2} Should be greater than or equal to {DateField1}&quot;
+  - IF: normalizeDate(DateField2) &gt; normalizeDate(DateField3):
+    - Error: &quot;{DateField3} Should be greater than or equal to {DateField2}&quot;
+</code></pre>
+<p><strong>Examples:</strong>
+- Booking Date ≤ Cargo Readiness Date ≤ Planned Pickup Date
+- BOE Date ≤ Duty Payment Date ≤ Assessment Date
+- OOC Date ≤ Gate Pass Date ≤ POD Date</p>
+<hr />
+<h3 id="pattern-7-amount-calculation-validations">Pattern 7: Amount Calculation Validations</h3>
+<h4 id="scenario-amount-allocation-validation">SCENARIO: Amount Allocation Validation</h4>
+<pre><code>IF: SystemProperties.P_MicroStates.StateName = &quot;TargetState&quot;
+THEN:
+
+  CONDITION 1: Total Amount Required
+    - IF: Allocation.TotalAmount does not exist OR &lt;= 0:
+      - Error: &quot;Total Amount is required and must be greater than 0&quot;
+
+  CONDITION 2: At Least One Allocation Field Required
+    - amountFields = [&quot;Amount1&quot;, &quot;Amount2&quot;, &quot;Amount3&quot;, &quot;Amount4&quot;, &quot;Amount5&quot;]
+    - hasValidAmount = false
+    - FOR EACH field in amountFields:
+      - IF: parseFloat(Allocation[field]) &gt; 0:
+        - hasValidAmount = true
+        - BREAK
+    - IF: hasValidAmount === false:
+      - Error: &quot;At least one amount field must have a value greater than 0&quot;
+
+  CONDITION 3: Sum Validation (Nested Calculation)
+    - IF: Allocation.TotalAmount &gt; 0:
+      - totalAllocatedAmount = 0
+      - FOR EACH field in [&quot;Amount1&quot;, &quot;Amount2&quot;, &quot;Amount3&quot;, &quot;Amount4&quot;, &quot;Amount5&quot;]:
+        - totalAllocatedAmount += parseFloat(Allocation[field]) || 0
+      - IF: Math.abs(totalAllocatedAmount - Allocation.TotalAmount) &gt; tolerance:
+        - Error: &quot;Total allocated amount ({totalAllocatedAmount}) must equal total amount ({TotalAmount})&quot;
+</code></pre>
+<p><strong>Examples:</strong>
+- BadCost: Value1 = Sum(Value2, Value3, Value4, Value5, Value6)
+- Invoice: Total = Sum(Line Items)
+- Allocation: Total = Sum(Allocations)</p>
+<hr />
+<h3 id="pattern-8-uniqueness-validations">Pattern 8: Uniqueness Validations</h3>
+<h4 id="scenario-field-uniqueness-check">SCENARIO: Field Uniqueness Check</h4>
+<pre><code>IF: FieldValue exists
+THEN:
+  - Query database WHERE:
+    - FieldName = FieldValue
+    - DocumentIdentifier != current DocumentIdentifier
+    - SystemProperties.P_SubState = &quot;TargetState&quot; (if applicable)
+    - Additional filters (if applicable)
+  - IF: Document found:
+    - Error: &quot;The {FieldName} '{FieldValue}' is already in use. Please use a unique value&quot;
+</code></pre>
+<p><strong>Examples:</strong>
+- Sales Invoice Number uniqueness per supplier
+- BOE Number uniqueness within year
+- Part Number uniqueness in catalogue</p>
+<hr />
+<h3 id="pattern-9-file-upload-validations">Pattern 9: File Upload Validations</h3>
+<h4 id="scenario-file-type-and-content-validation">SCENARIO: File Type and Content Validation</h4>
+<pre><code>IF: FileUpload field exists
+THEN:
+
+  CONDITION 1: File Type Validation
+    - IF: file.extension not in allowedExtensions:
+      - Error: &quot;Only {allowedExtensions} files are allowed&quot;
+
+  CONDITION 2: File Size Validation (if applicable)
+    - IF: file.size &gt; maxSize:
+      - Error: &quot;File size must be less than {maxSize}&quot;
+
+  CONDITION 3: File Content Validation (if applicable)
+    - IF: file content does not match required format:
+      - Error: &quot;File content validation failed: {specific error}&quot;
+
+FOR EACH file in Attachments[attachmentType]:
+  - Apply CONDITION 1, 2, 3
+</code></pre>
+<p><strong>Examples:</strong>
+- Excel files (.xlsx, .xls) for bulk uploads
+- PDF files for attachments
+- PDF/JPEG for assessment attachments
+- File content validation (PO details, invoice details)</p>
+<hr />
+<h3 id="pattern-10-cross-document-reference-validations">Pattern 10: Cross-Document Reference Validations</h3>
+<h4 id="scenario-cross-document-property-validation">SCENARIO: Cross-Document Property Validation</h4>
+<pre><code>IF: ReferenceField exists
+THEN:
+  STEP 1: Check Document Existence
+    - Query: ReferenceDocument WHERE Identifier = ReferenceField
+    - IF: Document not found:
+      - Error: &quot;Referenced document does not exist&quot;
+      - STOP
+
+  STEP 2: Validate Property Match (only if STEP 1 passes)
+    - IF: Document found:
+      - IF: CurrentField != ReferenceDocument.Property:
+        - Error: &quot;{CurrentField} does not match referenced document property&quot;
+
+  STEP 3: Validate State/Status (only if STEP 2 passes)
+    - IF: ReferenceDocument.Status !== &quot;RequiredStatus&quot;:
+      - Error: &quot;Referenced document must be in '{RequiredStatus}' status&quot;
+</code></pre>
+<p><strong>Examples:</strong>
+- Invoice items must match Catalogue master
+- Shipment must reference valid Order
+- BoE requires Checklist in "Prepared" or "DocUploaded" state</p>
+<hr />
+<h2 id="validation-execution-order">Validation Execution Order</h2>
+<h3 id="recommended-execution-sequence">Recommended Execution Sequence</h3>
+<ol>
+<li><strong>Basic Field Validations</strong></li>
+<li>Required field checks</li>
+<li>Pattern match validations</li>
+<li>
+<p>Format validations</p>
+</li>
+<li>
+<p><strong>Conditional Field Validations</strong></p>
+</li>
+<li>Dynamic form entry validations (hide, read-only, required)</li>
+<li>Mode-based validations</li>
+<li>
+<p>State-based validations</p>
+</li>
+<li>
+<p><strong>Master Data Validations</strong></p>
+</li>
+<li>Simple master data checks</li>
+<li>Nested master data checks (with dependencies)</li>
+<li>
+<p>Cross-master validations</p>
+</li>
+<li>
+<p><strong>Array/List Item Validations</strong></p>
+</li>
+<li>Loop through array items</li>
+<li>Per-item validations</li>
+<li>
+<p>Item-level master data checks</p>
+</li>
+<li>
+<p><strong>Cross-Document Validations</strong></p>
+</li>
+<li>Document reference checks</li>
+<li>Document existence checks</li>
+<li>
+<p>Cross-document property validations</p>
+</li>
+<li>
+<p><strong>Role-Based Validations</strong></p>
+</li>
+<li>Role determination</li>
+<li>Field restriction validations</li>
+<li>
+<p>Permission checks</p>
+</li>
+<li>
+<p><strong>State/Microstate Validations</strong></p>
+</li>
+<li>Microstate transition validations</li>
+<li>State-based required fields</li>
+<li>
+<p>State-based attachment requirements</p>
+</li>
+<li>
+<p><strong>Business Rule Validations</strong></p>
+</li>
+<li>Formula validations</li>
+<li>Amount calculations</li>
+<li>Date sequence validations</li>
+<li>
+<p>Uniqueness checks</p>
+</li>
+<li>
+<p><strong>File Validations</strong></p>
+</li>
+<li>File type checks</li>
+<li>File size checks</li>
+<li>
+<p>File content validations</p>
+</li>
+<li>
+<p><strong>System Actions</strong> (Post-Validation)</p>
+<ul>
+<li>Email notifications</li>
+<li>Auto-create documents</li>
+<li>Status updates</li>
+<li>Audit trail logging</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="error-handling-standards">Error Handling Standards</h2>
+<h3 id="error-message-format">Error Message Format</h3>
+<pre><code>[Validation Type]: [Field/Property] - [Specific Error]
+Example: &quot;Required Field: ProductDimensions.Volume - Volume(in CBM) is mandatory for sea shipments&quot;
+</code></pre>
+<h3 id="error-key-format">Error Key Format</h3>
+<ul>
+<li><strong>Single Field:</strong> <code>FieldName</code> or <code>Section.FieldName</code></li>
+<li><strong>Array Item:</strong> <code>ArrayName[index].FieldName</code></li>
+<li><strong>Nested Field:</strong> <code>Section.SubSection.FieldName</code></li>
+</ul>
+<h3 id="error-accumulation">Error Accumulation</h3>
+<ul>
+<li>All validation errors must be collected</li>
+<li>Errors are returned as an object with field paths as keys</li>
+<li>Multiple errors can exist for the same field</li>
+<li>Warnings are separate from errors</li>
+</ul>
+<h3 id="error-severity">Error Severity</h3>
+<ul>
+<li><strong>ERROR:</strong> Blocks operation (prevents save/submit)</li>
+<li><strong>WARNING:</strong> Allows operation but notifies user</li>
+<li><strong>INFO:</strong> Informational message (no blocking)</li>
+</ul>
+<hr />
+<h2 id="validation-documentation-template">Validation Documentation Template</h2>
+<h3 id="template-for-simple-validation">Template for Simple Validation</h3>
+<pre><code class="language-markdown">### [Section Number]. [Document Type] Validations
+
+#### [Section Number].[Subsection Number] [State Name] State - [Operation] Operation
+
+**Document:** [Document Name]  
+**State Machine:** [State Machine Name]  
+**State:** [State Name]  
+**Operation:** [Operation Name]
+
+| Validation ID | Validation Type | Field/Property | Condition/Formula | Error Message | Related Documents |
+|--------------|----------------|----------------|-------------------|---------------|-------------------|
+| BV-XXX | [Type] | [Field] | [Condition] | [Error] | [Related Doc] |
+
+**Validation Logic:**
+- [Brief explanation of validation logic]
+</code></pre>
+<h3 id="template-for-complex-nested-validation">Template for Complex Nested Validation</h3>
+<pre><code class="language-markdown">### [Section Number]. [Document Type] Validations
+
+#### [Section Number].[Subsection Number] [State Name] State - [Operation] Operation
+
+**Document:** [Document Name]  
+**State Machine:** [State Machine Name]  
+**State:** [State Name]  
+**Operation:** [Operation Name]
+
+#### SCENARIO: [Scenario Name]
+
+**WHEN:** [Primary Condition Set]
+  - Condition 1: [Field] [Operator] [Value]
+  - Condition 2: [Field] [Operator] [Value]
+
+**THEN:**
+  - Validation Rule 1: [Type] - [Field] - [Error Message]
+  - Validation Rule 2: [Type] - [Field] - [Error Message]
+
+**ELSE IF:** [Alternative Condition]
+  - Validation Rule 3: [Type] - [Field] - [Error Message]
+
+**DEPENDENCIES:**
+  - [Dependency description]
+
+**ERROR ACCUMULATION:**
+  - [How errors are collected]
+</code></pre>
+<hr />
+<h2 id="implementation-guidelines">Implementation Guidelines</h2>
+<h3 id="1-validation-type-selection">1. Validation Type Selection</h3>
+<p><strong>Use Required Field Validation when:</strong>
+- Field must always be filled
+- No conditional logic needed</p>
+<p><strong>Use Formula Validation when:</strong>
+- Custom expression needed
+- Multiple field comparison
+- Calculation validation</p>
+<p><strong>Use Pattern Match Validation when:</strong>
+- Specific format required (regex)
+- Data type constraints</p>
+<p><strong>Use Document Reference Check when:</strong>
+- Cross-document property validation
+- Master data matching</p>
+<p><strong>Use Dynamic Form Entry when:</strong>
+- Field visibility/state changes based on conditions
+- UI behavior modifications</p>
+<p><strong>Use User Access Validation when:</strong>
+- Role-based restrictions
+- Permission checks</p>
+<h3 id="2-nested-condition-handling">2. Nested Condition Handling</h3>
+<p><strong>For 2-level nesting:</strong>
+- Use table format with condition column</p>
+<p><strong>For 3+ level nesting:</strong>
+- Use scenario-based format
+- Clearly document all condition levels
+- Show dependency relationships</p>
+<h3 id="3-loop-validation-handling">3. Loop Validation Handling</h3>
+<p><strong>For array validations:</strong>
+- Use loop-based format
+- Document per-item conditions
+- Show error key format
+- Explain accumulation logic</p>
+<h3 id="4-sequential-dependency-handling">4. Sequential Dependency Handling</h3>
+<p><strong>For dependent validations:</strong>
+- Use sequential format
+- Clearly mark prerequisites
+- Document stop conditions
+- Show error propagation</p>
+<h3 id="5-performance-considerations">5. Performance Considerations</h3>
+<ul>
+<li>Batch array validations when possible</li>
+<li>Cache master data lookups</li>
+<li>Early exit for critical failures</li>
+<li>Optimize database queries</li>
+<li>Use indexed fields for lookups</li>
+</ul>
+<hr />
+<h2 id="validation-summary-template">Validation Summary Template</h2>
+<h3 id="summary-by-document-type">Summary by Document Type</h3>
+<pre><code class="language-markdown">### Document Type: [Document Type Name]
+- **State Machines:** [List of state machines]
+- **States:** [List of states]
+- **Total Validations:** [Number]
+- **Key Validations:**
+  - [Key validation 1]
+  - [Key validation 2]
+  - [Key validation 3]
+- **Complex Scenarios:** [Number of nested scenarios]
+- **Loop Validations:** [Number of array validations]
+- **Sequential Dependencies:** [Number of dependent validations]
+</code></pre>
+<hr />
+<h2 id="notes-and-best-practices">Notes and Best Practices</h2>
+<ol>
+<li><strong>Always document the "why" behind validations</strong></li>
+<li>Business rule explanation</li>
+<li>Compliance requirements</li>
+<li>
+<p>Data integrity needs</p>
+</li>
+<li>
+<p><strong>Use consistent naming conventions</strong></p>
+</li>
+<li>Validation IDs: BV-XXX format</li>
+<li>Field paths: Use dot notation</li>
+<li>
+<p>Error messages: User-friendly and actionable</p>
+</li>
+<li>
+<p><strong>Document edge cases</strong></p>
+</li>
+<li>Null/empty handling</li>
+<li>Boundary conditions</li>
+<li>Special characters</li>
+<li>
+<p>Case sensitivity</p>
+</li>
+<li>
+<p><strong>Maintain validation dependencies</strong></p>
+</li>
+<li>Document which validations depend on others</li>
+<li>Show execution order</li>
+<li>
+<p>Note prerequisites</p>
+</li>
+<li>
+<p><strong>Keep validations testable</strong></p>
+</li>
+<li>Clear conditions</li>
+<li>Predictable outcomes</li>
+<li>
+<p>Isolated logic where possible</p>
+</li>
+<li>
+<p><strong>Update documentation when validations change</strong></p>
+</li>
+<li>Version control</li>
+<li>Change logs</li>
+<li>Migration notes</li>
+</ol>
+    </div>
+    <a href="#" class="back-to-top">↑ Top</a>
+</body>
+</html>
